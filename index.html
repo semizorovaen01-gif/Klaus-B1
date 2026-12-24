@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klaus — New Year Advent Calendar | Day 6</title>
+<style>
+  :root {
+    --red: #b94a3d;
+    --gold: #d89a42;
+    --ink: #292725;
+    --cream: #fffaf0;
+    --line: #e8d9bf;
+    --blue: #eaf2ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px 14px 40px;
+    color: var(--ink);
+    background: linear-gradient(135deg, #f8f2e8, #fffdf8 55%, #f5eee2);
+    font-family: "Trebuchet MS", Arial, sans-serif;
+  }
+  main {
+    width: min(820px, 100%);
+    margin: 0 auto;
+    padding: clamp(18px, 4vw, 36px);
+    background: rgba(255,255,255,.92);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(83, 55, 25, .10);
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 26px;
+    flex-wrap: wrap;
+  }
+  .logo {
+    color: #9c3f2d;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    font-size: clamp(2.4rem, 8vw, 4.2rem);
+    letter-spacing: -3px;
+    text-shadow: 1px 2px 0 #e8b36b;
+  }
+  .calendar { text-align: right; color: var(--red); }
+  .calendar strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: clamp(1.25rem, 4vw, 2rem);
+    line-height: 1;
+  }
+  .calendar span { color: #32618a; font-style: italic; font-weight: bold; }
+  .day {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 4px 10px;
+    color: white;
+    background: var(--red);
+    border-radius: 7px;
+    font-size: .85rem;
+    font-weight: bold;
+  }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 24px 0 16px;
+    padding-bottom: 9px;
+    border-bottom: 2px dashed #d7c3a3;
+    font-size: clamp(1.05rem, 3.2vw, 1.3rem);
+    line-height: 1.35;
+  }
+  .number {
+    flex: 0 0 34px;
+    display: grid;
+    place-items: center;
+    height: 34px;
+    color: white;
+    background: var(--gold);
+    border-radius: 8px;
+    font-weight: bold;
+  }
+  .task { margin: 13px 0; font-size: 1rem; line-height: 1.7; }
+  .blank {
+    width: min(190px, 42vw);
+    min-width: 105px;
+    margin: 3px 4px;
+    padding: 8px 10px;
+    border: 2px solid #c86a68;
+    border-radius: 7px;
+    background: var(--blue);
+    color: #222;
+    font: inherit;
+    line-height: 1.2;
+    vertical-align: middle;
+    outline: none;
+  }
+  .blank:focus, .answer:focus {
+    border-color: #32618a;
+    box-shadow: 0 0 0 3px rgba(50,97,138,.12);
+  }
+  .question {
+    margin: 14px 0 18px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .answer {
+    display: block;
+    width: 100%;
+    min-height: 58px;
+    margin-top: 7px;
+    padding: 10px 12px;
+    resize: vertical;
+    border: 1.5px solid #d8c8ae;
+    border-radius: 9px;
+    background: #fffdf9;
+    color: var(--ink);
+    font: 400 1rem/1.45 "Trebuchet MS", Arial, sans-serif;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+  button {
+    border: 0;
+    border-radius: 999px;
+    padding: 13px 24px;
+    background: var(--red);
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #85362d;
+  }
+  button:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  button:active { transform: translateY(2px); box-shadow: 0 2px 0 #85362d; }
+  .secondary { background: #32618a; box-shadow: 0 5px 0 #234767; }
+  #status { min-height: 1.4em; text-align: center; color: #32618a; font-size: .9rem; }
+  footer { margin-top: 24px; text-align: center; color: #9b8b76; font-size: .8rem; }
+  @media (max-width: 480px) {
+    body { padding: 12px 8px 24px; }
+    main { padding: 17px 14px; border-radius: 15px; }
+    .task { font-size: .96rem; }
+    .blank { width: min(155px, 40vw); }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="logo">Klaus</div>
+    <div class="calendar">
+      <strong>NEW YEAR</strong>
+      <span>Advent Calendar</span>
+      <div class="day">DAY 6</div>
+    </div>
+  </header>
+
+  <form id="worksheet">
+    <section>
+      <h2 class="section-title"><span class="number">1</span> Complete the sentences from the episode with the missing words.</h2>
+
+      <p class="task">1. But I <input class="blank" name="gap1" aria-label="Missing word 1"> there's one you never forget.</p>
+      <p class="task">2. No one seems to <input class="blank" name="gap2" aria-label="Missing word 2"> how the whole thing got started in the first place.</p>
+      <p class="task">3. Aren't you supposed to be in <input class="blank" name="gap3" aria-label="Missing word 3"> training?</p>
+      <p class="task">4. Go ahead and <input class="blank" name="gap4" aria-label="Missing word 4"> Drill Sergeant's espresso, actually.</p>
+      <p class="task">5. Shall we take <input class="blank" name="gap5" aria-label="Missing word 5"> of your progress then?</p>
+      <p class="task">6. Guess I'll just go pack up and <input class="blank" name="gap6" aria-label="Missing word 6"> home then.</p>
+      <p class="task">7. When will I stop <input class="blank" name="gap7" aria-label="Missing word 7"> all these opportunities, which you so kindly forced me into, and become my own man?</p>
+      <p class="task">8. I guess I must really <input class="blank" name="gap8" aria-label="Missing word 8"> down and rethink my priorities.</p>
+      <p class="task">9. You are to <input class="blank" name="gap9" aria-label="Missing word 9"> a working postal office in Smeerensburg.</p>
+      <p class="task">10. If you <input class="blank" name="gap10" aria-label="Missing word 10"> to get those letters, you're cut off.</p>
+      <p class="task">11. You can look forward to a <input class="blank" name="gap11" aria-label="Missing word 11"> spot in the gutter.</p>
+      <p class="task">12. You can't cheat, <input class="blank" name="gap12" aria-label="Missing word 12"> or squirm your way out of this one.</p>
+    </section>
+
+    <section>
+      <h2 class="section-title"><span class="number">2</span> Answer the questions using the words from the episode.</h2>
+
+      <div class="question">1. What is sent off in the episode?<textarea class="answer" name="q1" aria-label="Answer question 1"></textarea></div>
+      <div class="question">2. When was the last time you needed to keep your act together?<textarea class="answer" name="q2" aria-label="Answer question 2"></textarea></div>
+      <div class="question">3. Have you ever been in equestrian training?<textarea class="answer" name="q3" aria-label="Answer question 3"></textarea></div>
+      <div class="question">4. Who do you usually tease?<textarea class="answer" name="q4" aria-label="Answer question 4"></textarea></div>
+      <div class="question">5. Who is summoned in the episode?<textarea class="answer" name="q5" aria-label="Answer question 5"></textarea></div>
+      <div class="question">6. Have you ever needed to use every ounce of your influence?<textarea class="answer" name="q6" aria-label="Answer question 6"></textarea></div>
+      <div class="question">7. What is fragile in the episode?<textarea class="answer" name="q7" aria-label="Answer question 7"></textarea></div>
+      <div class="question">8. Have you ever squandered?<textarea class="answer" name="q8" aria-label="Answer question 8"></textarea></div>
+      <div class="question">9. Who should to hanker down in the episode?<textarea class="answer" name="q9" aria-label="Answer question 9"></textarea></div>
+      <div class="question">10. Have you ever bribed someone?<textarea class="answer" name="q10" aria-label="Answer question 10"></textarea></div>
+    </section>
+
+    <div class="actions">
+      <button type="button" id="share">↗ Share results</button>
+      <button type="reset" class="secondary">Clear answers</button>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </form>
+  <footer>New Year Advent Calendar · Day 6</footer>
+</main>
+
+<script>
+  const form = document.getElementById('worksheet');
+  const status = document.getElementById('status');
+
+  document.getElementById('share').addEventListener('click', async () => {
+    const data = new FormData(form);
+    const lines = [
+      'KLAUS — NEW YEAR ADVENT CALENDAR | DAY 6',
+      '',
+      '1. Complete the sentences:',
+      ...Array.from({length: 12}, (_, i) => `${i + 1}. ${data.get(`gap${i + 1}`)?.trim() || '—'}`),
+      '',
+      '2. Answer the questions:',
+      ...Array.from({length: 10}, (_, i) => `${i + 1}. ${data.get(`q${i + 1}`)?.trim() || '—'}`)
+    ];
+    const text = lines.join('\n');
+
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'Klaus — Day 6', text });
+        status.textContent = 'Your answers are ready to share!';
+      } else if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Results copied! Paste them into your chat.';
+      } else {
+        const area = document.createElement('textarea');
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        area.remove();
+        status.textContent = 'Results copied! Paste them into your chat.';
+      }
+    } catch (error) {
+      if (error.name !== 'AbortError') status.textContent = 'Could not share automatically. Please try again.';
+    }
+  });
+
+  form.addEventListener('reset', () => { status.textContent = ''; });
+</script>
+</body>
+</html>
